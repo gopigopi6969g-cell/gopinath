@@ -1,231 +1,315 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Gopinath | MBA Finance</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gopinath C | MBA Finance Graduate</title>
 <style>
-
-/* General Style */
-body{
-    margin:0;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg,#000000,#ff1493);
-    color:#fff;
-    scroll-behavior:smooth;
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#1565C0;--blue2:#1976D2;--blue-pale:#E8F0FD;
+  --dark:#1a1a1a;--gray:#555;--lgray:#888;
+  --bg:#f4f7fc;--white:#fff;
 }
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.7;}
 
-/* Navigation */
-nav{
-    background:#111;
-    padding:15px;
-    text-align:center;
-    position:sticky;
-    top:0;
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:var(--blue);z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.nav-inner{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 1.5rem;}
+.logo{color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:1px;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+
+/* HERO */
+.hero{background:var(--blue);padding:100px 1.5rem 60px;text-align:center;color:#fff;}
+.hero-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;
+             border:4px solid rgba(255,255,255,.4);margin:0 auto 1.2rem;display:block;
+             box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.hero h1{font-size:2.2rem;font-weight:700;letter-spacing:1.5px;margin-bottom:.3rem;}
+.hero .role{font-size:1rem;opacity:.88;margin-bottom:1.4rem;font-weight:400;}
+.hero-contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-bottom:1.4rem;}
+.hero-contacts a{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);
+                  border:1px solid rgba(255,255,255,.3);padding:.32rem .9rem;border-radius:20px;
+                  font-size:.82rem;transition:background .2s;}
+.hero-contacts a:hover{background:rgba(255,255,255,.28);}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+.tag{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+      color:#fff;padding:.22rem .75rem;border-radius:12px;font-size:.78rem;}
+
+/* SECTION BASE */
+section{padding:55px 1.5rem;}
+section:nth-child(even){background:#fff;}
+.wrap{max-width:900px;margin:auto;}
+.sec-head{font-size:1.25rem;font-weight:700;color:var(--blue);
+           border-bottom:2px solid var(--blue-pale);padding-bottom:.5rem;margin-bottom:1.3rem;}
+
+/* SUMMARY */
+.summary-box{background:var(--blue-pale);border-left:4px solid var(--blue);
+              padding:1.1rem 1.4rem;border-radius:0 8px 8px 0;
+              font-size:.95rem;color:var(--gray);line-height:1.85;}
+
+/* SKILLS */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.9rem;}
+.skill-card{background:#fff;border:1px solid #d5e3f8;border-radius:10px;padding:.9rem 1rem;
+             text-align:center;transition:transform .18s,box-shadow .18s;}
+.skill-card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(21,101,192,.13);}
+.skill-icon{font-size:1.55rem;margin-bottom:.35rem;}
+.skill-name{font-size:.85rem;font-weight:700;color:var(--blue);}
+.skill-lvl{font-size:.74rem;color:var(--lgray);margin-top:.1rem;}
+
+/* EDU */
+.edu-list{display:flex;flex-direction:column;gap:.9rem;}
+.edu-card{background:#fff;border:1px solid #d5e3f8;border-radius:10px;padding:1rem 1.3rem;
+           display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.edu-deg{font-weight:700;color:var(--dark);font-size:.95rem;}
+.edu-col{color:var(--blue);font-size:.84rem;margin-top:.1rem;}
+.edu-yr{font-size:.8rem;color:var(--lgray);text-align:right;}
+.edu-score{font-size:.9rem;font-weight:700;color:var(--blue);text-align:right;margin-top:.15rem;}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.1rem;}
+.exp-card{background:#fff;border:1px solid #d5e3f8;border-radius:10px;
+           padding:1.1rem 1.3rem 1.1rem 1.6rem;position:relative;}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+                   background:var(--blue);border-radius:4px 0 0 4px;}
+.exp-role{font-weight:700;color:var(--dark);font-size:.97rem;}
+.exp-comp{color:var(--blue);font-size:.87rem;font-weight:600;margin:.1rem 0 .05rem;}
+.exp-period{font-size:.78rem;color:var(--lgray);margin-bottom:.55rem;}
+.exp-card ul{padding-left:1rem;}
+.exp-card ul li{font-size:.87rem;color:var(--gray);line-height:1.72;margin-bottom:.18rem;}
+
+/* AWARDS */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;}
+.ach-card{background:var(--blue);color:#fff;border-radius:10px;padding:1.2rem;text-align:center;}
+.ach-icon{font-size:1.7rem;margin-bottom:.45rem;}
+.ach-title{font-weight:700;font-size:.9rem;margin-bottom:.25rem;}
+.ach-sub{font-size:.77rem;opacity:.85;line-height:1.5;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.9rem;}
+.contact-card{background:#fff;border:1px solid #d5e3f8;border-radius:10px;
+               padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem;}
+.c-icon{width:42px;height:42px;background:var(--blue-pale);border-radius:50%;flex-shrink:0;
+          display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.c-label{font-size:.72rem;color:var(--lgray);}
+.c-val{font-size:.83rem;font-weight:600;color:var(--dark);word-break:break-all;}
+.c-val a{color:var(--blue);text-decoration:none;}
+.c-val a:hover{text-decoration:underline;}
+
+/* FOOTER */
+footer{background:var(--blue);color:#fff;text-align:center;padding:1.4rem;font-size:.83rem;}
+footer a{color:rgba(255,255,255,.8);text-decoration:none;}
+
+/* MOBILE */
+@media(max-width:600px){
+  .hero h1{font-size:1.65rem;}
+  .nav-links{display:none;}
+  .edu-card{flex-direction:column;}
+  .edu-yr,.edu-score{text-align:left;}
 }
-
-nav a{
-    color:#ff69b4;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-}
-
-nav a:hover{
-    color:white;
-}
-
-/* Header Section */
-.header{
-    text-align:center;
-    padding:50px 20px;
-}
-
-.header h1{
-    font-size:40px;
-    color:#ff1493;
-}
-
-.header p{
-    color:#ffc0cb;
-    font-size:18px;
-}
-
-.contact a{
-    color:#ff69b4;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-.contact a:hover{
-    color:white;
-}
-
-/* Hero Image */
-.hero{
-    background:url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c') no-repeat center;
-    background-size:cover;
-    padding:100px 20px;
-    text-align:center;
-}
-
-.hero h2{
-    background:rgba(0,0,0,0.7);
-    display:inline-block;
-    padding:15px 25px;
-    border-radius:10px;
-}
-
-/* Section Style */
-.section{
-    padding:40px 20px;
-    margin:20px;
-    background:rgba(0,0,0,0.8);
-    border-left:5px solid #ff69b4;
-    border-radius:10px;
-    animation:fadeIn 1.5s ease-in;
-}
-
-.section h2{
-    color:#ff1493;
-}
-
-.section p, .section li{
-    color:#ffe4ec;
-    line-height:1.6;
-}
-
-/* Skills Progress Bars */
-.skill{
-    margin:15px 0;
-}
-
-.progress{
-    background:#333;
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.progress div{
-    height:10px;
-    background:#ff69b4;
-}
-
-/* Footer */
-footer{
-    text-align:center;
-    padding:20px;
-    background:#111;
-    color:#ffc0cb;
-}
-
-/* Animation */
-@keyframes fadeIn{
-    from{opacity:0; transform:translateY(20px);}
-    to{opacity:1; transform:translateY(0);}
-}
-
-/* Responsive */
-@media(max-width:768px){
-    .header h1{
-        font-size:28px;
-    }
-}
-
 </style>
 </head>
-
 <body>
 
 <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#education">Education</a>
-    <a href="#internships">Internships</a>
-    <a href="#project">Project</a>
+  <div class="nav-inner">
+    <div class="logo">GOPINATH C</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
-<div class="header">
-    <h1>GOPINATH C</h1>
-    <p>MBA Finance | Commerce Graduate</p>
-    <div class="contact">
-        📞 <a href="tel:+919994736497">+91-9994736497</a> |
-        📧 <a href="mailto:gopigopi6969g@gmail.com">gopigopi6969g@gmail.com</a>
+<section class="hero">
+  <img class="hero-photo" src="data:image/jpeg;base64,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" alt="Gopinath C"/>
+  <h1>GOPINATH C</h1>
+  <p class="role">MBA Graduate in Finance &nbsp;&bull;&nbsp; Commerce Graduate &nbsp;&bull;&nbsp; Vellore, Tamil Nadu</p>
+  <div class="hero-contacts">
+    <a href="tel:+919994736497">&#128222;&nbsp; +91-9994736497</a>
+    <a href="mailto:gopigopi6969g@gmail.com">&#9993;&nbsp; gopigopi6969g@gmail.com</a>
+    <a href="https://gopigopi6969g-cell.github.io/gopinath/" target="_blank">&#127760;&nbsp; Portfolio</a>
+  </div>
+  <div class="hero-tags">
+    <span class="tag">Tally Prime</span>
+    <span class="tag">MS Excel Advanced</span>
+    <span class="tag">Power BI</span>
+    <span class="tag">GST Accounting</span>
+    <span class="tag">Financial Reporting</span>
+    <span class="tag">MIS Reports</span>
+    <span class="tag">Ledger Management</span>
+    <span class="tag">Bank Reconciliation</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">Professional Summary</div>
+    <div class="summary-box">
+      Motivated MBA Finance graduate with hands-on internship experience in financial data handling,
+      journal entries, ledger management, GST accounting, MIS report preparation, and bank reconciliation.
+      Proficient in Tally Prime, MS Excel (Advanced), and Microsoft Power BI. Skilled in accounts payable,
+      accounts receivable, budgeting, and P&amp;L analysis. Eager to contribute financial expertise and
+      analytical skills to a results-driven finance team.
     </div>
-</div>
+  </div>
+</section>
 
-<div class="hero">
-    <h2>Financial Analyst | Work-Life Balance Researcher</h2>
-</div>
-
-<div id="about" class="section">
-    <h2>Profile Summary</h2>
-    <p>
-        Commerce graduate with MBA in Finance, skilled in Excel and Accounting.
-        Passionate about improving employee work-life balance and driving
-        organizational financial success.
-    </p>
-</div>
-
-<div id="skills" class="section">
-    <h2>Skills</h2>
-
-    <div class="skill">
-        Excel
-        <div class="progress"><div style="width:90%"></div></div>
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">Skills</div>
+    <div class="skills-wrap">
+      <div class="skill-card"><div class="skill-icon">&#128202;</div><div class="skill-name">Tally Prime</div><div class="skill-lvl">Advanced</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128200;</div><div class="skill-name">MS Excel</div><div class="skill-lvl">Advanced</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128187;</div><div class="skill-name">Power BI</div><div class="skill-lvl">Intermediate</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128203;</div><div class="skill-name">MS Office Suite</div><div class="skill-lvl">Proficient</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128176;</div><div class="skill-name">Accounting</div><div class="skill-lvl">Core Skill</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128196;</div><div class="skill-name">MIS Reports</div><div class="skill-lvl">Proficient</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128184;</div><div class="skill-name">GST Accounting</div><div class="skill-lvl">Proficient</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128201;</div><div class="skill-name">Financial Reporting</div><div class="skill-lvl">Proficient</div></div>
+      <div class="skill-card"><div class="skill-icon">&#128195;</div><div class="skill-name">Ledger Management</div><div class="skill-lvl">Proficient</div></div>
+      <div class="skill-card"><div class="skill-icon">&#129302;</div><div class="skill-name">AI Tools</div><div class="skill-lvl">Basic</div></div>
     </div>
+  </div>
+</section>
 
-    <div class="skill">
-        MS Office Word
-        <div class="progress"><div style="width:80%"></div></div>
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">Education</div>
+    <div class="edu-list">
+      <div class="edu-card">
+        <div><div class="edu-deg">MBA / PGDM &ndash; Finance</div><div class="edu-col">Kingston Engineering College, Vellore</div></div>
+        <div><div class="edu-yr">2024 &ndash; 2026</div><div class="edu-score">Post Graduate</div></div>
+      </div>
+      <div class="edu-card">
+        <div><div class="edu-deg">B.Com &ndash; Bachelor of Commerce</div><div class="edu-col">SSS College of Arts, Science &amp; Management</div></div>
+        <div><div class="edu-yr">2021 &ndash; 2024</div><div class="edu-score">Score: 80%</div></div>
+      </div>
+      <div class="edu-card">
+        <div><div class="edu-deg">Class XII &ndash; Tamil Nadu State Board</div><div class="edu-col">Tamil Medium</div></div>
+        <div><div class="edu-yr">2021</div><div class="edu-score">Score: 78%</div></div>
+      </div>
+      <div class="edu-card">
+        <div><div class="edu-deg">Class X &ndash; Tamil Nadu State Board</div><div class="edu-col">Tamil Medium</div></div>
+        <div><div class="edu-yr">2019</div><div class="edu-score">Score: 70%</div></div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="skill">
-        Accounting
-        <div class="progress"><div style="width:85%"></div></div>
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">Internship Experience</div>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-role">Finance Intern</div>
+        <div class="exp-comp">Femtosoft Technologies</div>
+        <div class="exp-period">January 2026 &ndash; March 2026</div>
+        <ul>
+          <li>Managed financial data entry, journal entries, and basic accounting operations for 50+ daily transactions</li>
+          <li>Prepared MIS reports, monthly financial summaries, and ledger reconciliation statements</li>
+          <li>Assisted in accounts payable and accounts receivable tracking using Tally Prime</li>
+          <li>Developed analytical skills through real-time financial operations in a corporate environment</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-role">Operations Intern</div>
+        <div class="exp-comp">NIDAC Precision Tools Pvt. Ltd.</div>
+        <div class="exp-period">July 2025 &ndash; August 2025</div>
+        <ul>
+          <li>Gained practical exposure to industrial operations, cost tracking, and manufacturing processes</li>
+          <li>Enhanced teamwork, communication, and professional skills in a real-time business environment</li>
+          <li>Supported budget monitoring activities for production operations</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-role">HR Research Intern</div>
+        <div class="exp-comp">DVJ HR Solutions Pvt. Ltd.</div>
+        <div class="exp-period">December 2023 &ndash; May 2024</div>
+        <ul>
+          <li>Researched employee well-being, stress levels, and work-life balance challenges across departments</li>
+          <li>Collected and analysed primary survey data from 100+ respondents to identify productivity factors</li>
+          <li>Presented data-driven HR recommendations to management based on statistical analysis</li>
+        </ul>
+      </div>
     </div>
-<div class="skill">
-        Tally (basic)
-        <div class="progress"><div style="width:85%"></div></div>
-    </div>
-<div class="skill">
-        Accounting Entry
-        <div class="progress"><div style="width:85%"></div></div>
-    </div>
-<div class="skill">
-        PowerBI
-        <div class="progress"><div style="width:85%"></div></div>
-    </div>
-<div class="skill">
-        Know some AI Tools
-        <div class="progress"><div style="width:85%"></div></div>
-    </div>
-</div>
+  </div>
+</section>
 
-<div id="education" class="section">
-    <h2>Education</h2>
-    <p><strong>MBA (Finance)</strong> – Kingston Engineering College, Vellore</p>
-    <p><strong>B.Com</strong> – SSS College of Arts Science and Management (80%)</p>
-    <p>Class XII – 78% | Class X – 70%</p>
-</div>
+<section id="project">
+  <div class="wrap">
+    <div class="sec-head">Project</div>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-role">A Study on the Effect of Work-Life Balance on Employees</div>
+        <div class="exp-comp">MBA Research Project</div>
+        <div class="exp-period">January 2024 &ndash; April 2024</div>
+        <ul>
+          <li>Analysed how work-life balance influences employee productivity and job satisfaction across organisations</li>
+          <li>Examined workplace policies and practices that maintain efficiency while reducing employee stress</li>
+          <li>Collected primary data from 100+ respondents and presented data-driven recommendations to management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div id="internships" class="section">
-    <h2>Internships</h2>
-    <p>Femtosoft Technology (Jan 2026 – Present)</p>
-    <p>NIDAC Precision Tools Pvt. Ltd (July 2025 – August 2025)</p>
-    <p>DVJ HR Solutions Pvt. Ltd (Dec 2023 – May 2024)</p>
-</div>
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-head">Awards &amp; Achievements</div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon">&#127942;</div>
+        <div class="ach-title">Best Student of Department</div>
+        <div class="ach-sub">Awarded during B.Com graduation for academic excellence</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#127941;</div>
+        <div class="ach-title">Top 3 in Class</div>
+        <div class="ach-sub">Ranked among top 3 students in B.Com &ndash; Bachelor of Commerce</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">&#128203;</div>
+        <div class="ach-title">Microsoft Excel Certified</div>
+        <div class="ach-sub">Certified in Microsoft Excel &ndash; core finance tool</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div id="project" class="section">
-    <h2>Project</h2>
-    <p>
-        <strong>Effect of Work-Life Balance for Employees</strong><br>
-        Analyzed employee stress levels and professional-personal life balance.
-    </p>
-</div>
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">Contact</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-icon">&#128222;</div>
+        <div><div class="c-label">Phone</div><div class="c-val"><a href="tel:+919994736497">+91-9994736497</a></div></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">&#9993;</div>
+        <div><div class="c-label">Email</div><div class="c-val"><a href="mailto:gopigopi6969g@gmail.com">gopigopi6969g@gmail.com</a></div></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">&#127760;</div>
+        <div><div class="c-label">Portfolio</div><div class="c-val"><a href="https://gopigopi6969g-cell.github.io/gopinath/" target="_blank">View Website</a></div></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">&#128205;</div>
+        <div><div class="c-label">Location</div><div class="c-val">Vellore, Tamil Nadu</div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
-    © 2026 Gopinath | MBA Finance Portfolio
+  <p>&copy; 2026 Gopinath C &nbsp;&bull;&nbsp; MBA Finance Graduate &nbsp;&bull;&nbsp;
+  <a href="mailto:gopigopi6969g@gmail.com">gopigopi6969g@gmail.com</a></p>
 </footer>
 
 </body>
